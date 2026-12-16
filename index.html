@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff1f6">
+<title>A Little Happiness Called Aira</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+:root{--pink:#f36f9c;--deep:#a83e6b;--ink:#684356}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:'DM Sans',sans-serif;color:var(--ink);background:radial-gradient(circle at 15% 15%,#ffe0ec,transparent 35%),radial-gradient(circle at 90% 80%,#f3e0ff,transparent 34%),#fff8fb;overflow-x:hidden}
+#floaters{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.float{position:absolute;bottom:-50px;color:#f28caf;opacity:.5;animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-115vh) rotate(30deg);opacity:0}}
+main{position:relative;min-height:100vh;display:grid;place-items:center;padding:20px}
+.page{display:none;width:min(760px,100%);min-height:min(700px,calc(100vh - 40px));padding:clamp(25px,6vw,58px);border:1px solid #fff;background:#ffffffd9;backdrop-filter:blur(12px);border-radius:30px;box-shadow:0 22px 70px #a83e6b1c;text-align:center}
+.page.active{display:flex;flex-direction:column;justify-content:center;align-items:center;animation:enter .65s ease both}
+@keyframes enter{from{opacity:0;transform:translateY(20px) scale(.98)}to{opacity:1;transform:none}}
+.kicker{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#bd6287;font-weight:700}
+h1,h2{font-family:'Playfair Display',serif;color:var(--deep);line-height:1.15;margin:14px 0 18px}
+h1{font-size:clamp(39px,8vw,68px)}h2{font-size:clamp(31px,6vw,47px)}
+p{font-size:clamp(16px,2.7vw,19px);line-height:1.85;max-width:590px;margin:9px 0}
+.lead{font-size:clamp(18px,3vw,22px)}
+.heart{font-size:76px;display:inline-block;animation:beat 1.5s infinite;filter:drop-shadow(0 8px 12px #f28caf55)}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.15)}30%{transform:scale(1)}45%{transform:scale(1.09)}}
+.card{max-width:590px;background:#fff1f6;border:1px dashed #efa5c0;border-radius:20px;padding:19px 23px;margin:17px 0}
+.pill{display:inline-block;padding:8px 15px;background:#ffe2ed;border-radius:30px;color:#a83e6b;font-size:13px;font-weight:700;margin:7px}
+.dots{display:flex;gap:7px;margin-bottom:22px}.dot{width:23px;height:6px;border-radius:9px;background:#f4c6d8}.dot.on{background:#dc6793}
+.actions{display:flex;gap:11px;justify-content:center;flex-wrap:wrap;margin-top:25px}
+button{border:0;border-radius:30px;padding:13px 22px;font:600 15px 'DM Sans';cursor:pointer;transition:.2s}
+button:hover{transform:translateY(-3px)}
+.primary{background:linear-gradient(135deg,#fa83aa,#d95889);color:white;box-shadow:0 9px 20px #d9588935}
+.secondary{background:#ffe8f0;color:#a83e6b}
+.joke{font-family:'Playfair Display',serif;font-size:clamp(22px,4vw,31px);line-height:1.5;color:#a83e6b}
+.small{font-size:13px;color:#a87990;margin-top:22px}
+@media(max-width:480px){.page{border-radius:23px;padding:27px 21px}.card{padding:16px}}
+</style>
+</head>
+<body>
+<div id="floaters"></div>
+<main>
+<section class="page active" id="p1">
+ <div class="kicker">A tiny surprise for Aira</div>
+ <div class="heart">🌷</div>
+ <h1>Welcome to my little world</h1>
+ <p class="lead">Kabhi-kabhi kisi naye insaan ka aana bhi din ko thoda aur khoobsurat bana deta hai…</p>
+ <span class="pill">And this one is for you, Aira ✨</span>
+ <div class="actions"><button class="primary" onclick="showPage(2)">A little surprise for you →</button></div>
+ <div class="small">Bas aaram se dekhna, aur smile karna mat bhoolna. 😊</div>
+</section>
+
+<section class="page" id="p2">
+ <div class="dots"><i class="dot on"></i><i class="dot on"></i><i class="dot"></i><i class="dot"></i></div>
+ <div class="kicker">A new little chapter</div>
+ <h2>Aira, ek baat kahun?</h2>
+ <p>Abhi toh hum mile hi hain, aur shayad tum mujhe abhi itna jaanti bhi nahi ho. Lekin tumse milkar ek achhi si feeling aayi hai, jaise roz ke normal din mein achanak koi chhoti si khushi aa gayi ho.</p>
+ <div class="card"><p>Tumhara mujhe <b>“Bauna”</b> kehkar bulana… pata nahi kyun, par sunne mein itna cute lagta hai ki kabhi-kabhi bas mann karta hai tum aise hi bulaati raho. 😄</p></div>
+ <p>Tumse thodi si baat bhi ho jaaye, toh din pehle se zyada achha lagne lagta hai.</p>
+ <div class="actions"><button class="secondary" onclick="showPage(1)">← Back</button><button class="primary" onclick="showPage(3)">Next 💌</button></div>
+</section>
+
+<section class="page" id="p3">
+ <div class="dots"><i class="dot on"></i><i class="dot on"></i><i class="dot on"></i><i class="dot"></i></div>
+ <div class="kicker">Something I genuinely wish</div>
+ <h2>Thank you for this little happiness 🌸</h2>
+ <p>Aira, tum abhi-abhi meri life mein aayi ho, lekin tumhari wajah se kuch pal aur bhi khushnuma lagne lage hain. Main nahi jaanta aage humari kitni baatein hongi, par filhaal tumse baat karna achha lagta hai — bina kisi reason ke, bas achha lagta hai.</p>
+ <div class="card"><p>Main chahta hoon ki jab bhi humari baat ho, tumhare chehre par smile aaye. Kabhi main tumhe hasa sakun, kabhi tumhara boring day thoda better bana sakun. Aur hum dheere-dheere ek doosre ko achhe se jaan sakein — bina kisi jaldi ya pressure ke. 💗</p></div>
+ <p>Bas aise hi khush rehna, Aira. Tumhari yeh cute si energy hamesha bani rahe.</p>
+ <div class="actions"><button class="secondary" onclick="showPage(2)">← Back</button><button class="primary" onclick="showPage(4)">One last thing 😂</button></div>
+</section>
+
+<section class="page" id="p4">
+ <div class="dots"><i class="dot on"></i><i class="dot on"></i><i class="dot on"></i><i class="dot on"></i></div>
+ <div class="kicker">A few lines, just for you</div>
+ <div class="heart">🌷</div>
+ <h2>Aira ke naam…</h2>
+ <div class="card">
+  <p class="joke">Hum Aapki Har Cheez Se Pyar Kar Lenge,<br>
+  Aapki Har Baat Par Aitbaar Kar Lenge,</p>
+  <p class="joke">Bas Ek Bar Keh Do Ki Tum Sirf Mere Ho,<br>
+  Hum Zindagi Bhar Aapka Intezaar Kar Lenge. 💗</p>
+ </div>
+ <p>Achha laga tumse milkar. I hope humari yeh nayi si bonding aise hi smiles aur achhi conversations se bhari rahe.</p>
+ <div class="actions"><button class="secondary" onclick="showPage(3)">← Back</button><button class="primary" onclick="showPage(1)">Phir se dekho ↻</button></div>
+ <div class="small">A little smile, just for you, Aira. ✨</div>
+</section>
+</main>
+<script>
+function showPage(n){
+ document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+ document.getElementById('p'+n).classList.add('active');
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+const holder=document.getElementById('floaters');
+for(let i=0;i<20;i++){
+ const el=document.createElement('span');el.className='float';
+ el.textContent=['♡','♥','✦','✿'][i%4];
+ el.style.left=(Math.random()*100)+'%';
+ el.style.animationDuration=(9+Math.random()*11)+'s';
+ el.style.animationDelay=(-Math.random()*18)+'s';
+ el.style.fontSize=(13+Math.random()*20)+'px';
+ holder.appendChild(el);
+}
+</script>
+</body>
+</html>
